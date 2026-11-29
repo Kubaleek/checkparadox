@@ -1,0 +1,13 @@
+{
+  "editor.formatOnSave": true,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "js/ts.tsdk.path": "web/node_modules/typescript/lib",
+  "dart.analysisExcludedFolders": ["web"],
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/.dart_tool": true,
+    "**/build": true
+  }
+}

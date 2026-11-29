@@ -1,0 +1,14 @@
+* text=auto eol=lf
+
+# Treat common binary assets as binary rather than normalizing their contents.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.pdf binary
+*.ttf binary
+*.otf binary
+*.bin binary
+*.jar binary

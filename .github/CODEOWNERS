@@ -1,0 +1,7 @@
+# Default review ownership for the Paradox repository.
+* @Kubaleek
+
+# Project areas
+/web/ @Kubaleek
+/mobile/ @Kubaleek
+/.github/ @Kubaleek

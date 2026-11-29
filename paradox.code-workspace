@@ -1,0 +1,13 @@
+{
+  "folders": [
+    { "name": "Root", "path": "." },
+    { "name": "Web", "path": "web" },
+    { "name": "Mobile", "path": "mobile" }
+  ],
+  "settings": {
+    "files.eol": "\n",
+    "editor.formatOnSave": true,
+    "js/ts.tsdk.path": "web/node_modules/typescript/lib",
+    "dart.analysisExcludedFolders": ["web"]
+  }
+}
