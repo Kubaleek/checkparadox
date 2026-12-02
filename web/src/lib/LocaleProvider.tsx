@@ -6,10 +6,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useState,
   type ReactNode,
 } from "react";
-import { usePathname, useRouter } from "next/navigation";
-import { COOKIE_MAX_AGE, LOCALE_COOKIE, isLocale } from "@/lib/locale";
+import { useRouter } from "next/navigation";
+import { COOKIE_MAX_AGE, LOCALE_COOKIE } from "@/lib/locale";
 import { LOCALE_TEXT } from "@/config/locale-metadata";
 
 export type Locale = "en" | "pl";
@@ -25,10 +26,8 @@ export function LocaleProvider({
   children,
   initialLocale = "en",
 }: Readonly<{ children: ReactNode; initialLocale?: Locale }>) {
-  const pathname = usePathname();
+  const [locale, setCurrentLocale] = useState<Locale>(initialLocale);
   const router = useRouter();
-  const pathLocale = pathname.split("/")[1];
-  const locale = isLocale(pathLocale) ? pathLocale : initialLocale;
 
   useEffect(() => {
     document.documentElement.lang = locale;
@@ -43,14 +42,11 @@ export function LocaleProvider({
 
   const setLocale = useCallback((nextLocale: Locale) => {
     if (nextLocale === locale) return;
-    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${
-      window.location.protocol === "https:" ? "; Secure" : ""
-    }`;
-    const segments = pathname.split("/");
-    if (isLocale(segments[1])) segments[1] = nextLocale;
-    else segments.splice(1, 0, nextLocale);
-    router.push(`${segments.join("/")}${window.location.search}`, { scroll: false });
-  }, [locale, pathname, router]);
+    document.cookie = `${LOCALE_COOKIE}=${nextLocale}; Path=/; Max-Age=${COOKIE_MAX_AGE}; SameSite=Lax${window.location.protocol === "https:" ? "; Secure" : ""
+      }`;
+    setCurrentLocale(nextLocale);
+    router.refresh();
+  }, [locale, router]);
 
   const value = useMemo(() => ({ locale, setLocale }), [locale, setLocale]);
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;

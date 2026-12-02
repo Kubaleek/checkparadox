@@ -17,7 +17,7 @@ export function Footer({ locale }: Readonly<{ locale: Locale }>) {
       <Container padding="none" className="relative">
         <RevealItem className="grid gap-12 border-b border-[#172638]/15 pb-12 md:grid-cols-[minmax(0,1.5fr)_minmax(9rem,.65fr)_minmax(12rem,.9fr)] md:gap-10 lg:gap-16">
           <div className="max-w-md">
-            <Link aria-label={copy.logoLabel} className="inline-flex rounded-sm focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E87524]" href={`/${locale}`}>
+            <Link aria-label={copy.logoLabel} className="inline-flex rounded-sm focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E87524]" href="/">
               <Logo decorative priority variant="wordmark" className="h-8 w-auto xl:h-9" />
             </Link>
             <p className="mt-3 text-sm leading-6 text-[#172638]/85 sm:text-base sm:leading-7">{copy.mission}</p>

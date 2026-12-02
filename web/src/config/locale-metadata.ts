@@ -27,12 +27,11 @@ export function createLocaleMetadata(locale: Locale): Metadata {
     description: copy.description,
     keywords: [...copy.keywords],
     alternates: {
-      canonical: `/${locale}`,
-      languages: { en: "/en", pl: "/pl" },
+      canonical: "/",
     },
     openGraph: {
       type: "website",
-      url: `/${locale}`,
+      url: "/",
       siteName: "Paradox",
       title: copy.title,
       description: copy.description,
