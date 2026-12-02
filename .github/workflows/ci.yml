@@ -65,6 +65,8 @@ jobs:
       - run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Unit and component tests
+        run: npm test
       - name: Type check
         run: npx tsc --noEmit
       - name: Build Next.js application
