@@ -3,7 +3,6 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_METADATA, SITE_VIEWPORT } from "@/config/site-metadata";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ScrollEntry } from "@/ui/atoms/scroll-entry";
 import "../styles/globals.css";
 
 const inter = Inter({
@@ -25,7 +24,6 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
       <body className="flex min-h-dvh flex-col bg-background text-foreground antialiased">
-        <ScrollEntry />
         {children}
         {isVercelDeployment && (
           <>
