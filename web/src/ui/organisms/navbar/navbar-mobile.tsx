@@ -32,7 +32,7 @@ export function NavbarMobile({
         <Link
           aria-label={copy.home}
           className="editorial-interactive group col-start-1 inline-flex items-center justify-center rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1E3A5F]"
-          href={`/${locale}`}
+          href="/"
         >
           <Logo decorative priority variant="wordmark" className="h-7 w-auto max-w-32 sm:h-8 sm:max-w-none" />
         </Link>
