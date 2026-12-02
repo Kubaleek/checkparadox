@@ -3,7 +3,7 @@ import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_METADATA, SITE_VIEWPORT } from "@/config/site-metadata";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-\import "../styles/globals.css";
+import "../styles/globals.css";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
