@@ -3,7 +3,7 @@ import type { Locale } from "@/lib/LocaleProvider";
 
 export const LOCALE_TEXT = {
   en: {
-    title: "Paradox | Spot AI tricks and digital scams",
+    title: "Paradox",
     imageAlt: "Paradox English banner about AI literacy and online scams",
     socialImage: "/og-image-en.svg",
     description: "Paradox helps people of all ages check facts, verify sources, recognize AI manipulation, and make thoughtful decisions online.",
@@ -11,7 +11,7 @@ export const LOCALE_TEXT = {
     keywords: ["Paradox", "AI literacy", "information verification", "media literacy", "online scam prevention"],
   },
   pl: {
-    title: "Paradox | Rozpoznawaj triki AI i oszustwa online",
+    title: "Paradox",
     imageAlt: "Polski baner Paradox o rozpoznawaniu manipulacji AI i oszustw online",
     socialImage: "/og-image-pl.svg",
     description: "Paradox uczy osoby w każdym wieku sprawdzania faktów i źródeł, rozpoznawania manipulacji AI oraz świadomego reagowania w sieci.",
