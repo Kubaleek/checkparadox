@@ -87,7 +87,7 @@ export function NavbarMobile({
           <Link
             href={localizedHref(locale, "/#collaboration")}
             onClick={() => setOpen(false)}
-            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#D9651A]/95 px-4 py-3 text-sm font-semibold text-[#F4F7FB] transition-colors hover:bg-[#E87524]"
+            className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#1E3A5F] px-4 py-3 text-sm font-semibold text-[#F4F7FB] transition-colors hover:bg-[#162F4C]"
           >
             <span>{copy.updates}</span>
             <ArrowUpRight aria-hidden="true" className="size-4" />

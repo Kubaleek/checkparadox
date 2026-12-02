@@ -4,11 +4,12 @@ import { cn } from "@/lib/utils";
 type ResponsiveImageProps = ImageProps & Readonly<{
   alt: string;
   frameClassName?: string;
+  reveal?: boolean;
 }>;
 
-export function ResponsiveImage({ alt, frameClassName, className, ...props }: ResponsiveImageProps) {
+export function ResponsiveImage({ alt, frameClassName, className, reveal = true, ...props }: ResponsiveImageProps) {
   return (
-    <div className={cn("relative w-full overflow-hidden", frameClassName)}>
+    <div data-scroll-reveal={reveal ? "true" : undefined} className={cn("relative w-full overflow-hidden", frameClassName)}>
       <Image alt={alt} className={cn("h-full w-full object-cover", className)} {...props} />
     </div>
   );

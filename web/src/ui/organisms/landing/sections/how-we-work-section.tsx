@@ -28,7 +28,7 @@ export function HowWeWorkSection({ locale }: HowWeWorkProps) {
 
         <RevealItem className="grid items-center gap-5 sm:gap-7 lg:grid-cols-[0.78fr_1.22fr] lg:gap-12 xl:gap-16">
           <article className="flex flex-col items-start gap-2.5 lg:pr-3">
-            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#E87524]">{copy.manifestoLabel}</p>
+            <p className="text-sm font-bold uppercase tracking-[0.14em] text-[#93400A]">{copy.manifestoLabel}</p>
             <h3 className="font-heading text-2xl font-semibold leading-tight tracking-[-0.04em] sm:text-3xl">{copy.manifestoTitle}</h3>
             <p className="max-w-xl text-base leading-relaxed text-[#35465A] sm:text-lg">{copy.manifestoBody}</p>
           </article>
@@ -51,7 +51,7 @@ export function HowWeWorkSection({ locale }: HowWeWorkProps) {
                   <span className={`flex size-11 items-center justify-center rounded-2xl ${index === 1 ? "bg-[#1E3A5F] text-[#F4F7FB]" : index === 0 ? "bg-[#E87524] text-white" : "bg-[#1E3A5F]/10 text-[#1E3A5F]"}`}><GoalIcon symbol={goal.symbol} /></span>
                 </div>
                 <div className="flex min-w-0 flex-col items-start gap-1.5">
-                  <p className="font-mono text-sm font-bold text-[#E87524]">{goal.number}</p>
+                  <p className="font-mono text-sm font-bold text-[#93400A]">{goal.number}</p>
                   <h3 className="font-heading text-lg font-semibold leading-snug text-[#172638] sm:text-xl">{goal.title}</h3>
                   <p className="text-sm leading-relaxed text-[#526174] sm:text-base">{goal.detail}</p>
                 </div>

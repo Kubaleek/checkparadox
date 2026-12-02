@@ -12,7 +12,7 @@ export function PracticeSection({ locale }: Readonly<{ locale: Locale }>) {
       <div className="mx-auto flex w-full max-w-375 flex-col gap-6 bg-[#F4F7FB] px-5 py-6 sm:gap-8 sm:px-8 sm:py-7 xl:gap-3 xl:px-12 xl:py-5 2xl:px-16">
         <RevealItem as="header" className="flex shrink-0 flex-col items-start gap-2 xl:gap-3">
           <div className="flex flex-col items-start gap-2">
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A84D12] sm:text-sm">{copy.eyebrow}</p>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#93400A] sm:text-sm">{copy.eyebrow}</p>
             <h2 id="practice-title" className="max-w-4xl font-heading text-3xl font-semibold leading-tight tracking-[-0.04em] sm:text-4xl xl:text-[2.65rem]">{copy.title}</h2>
           </div>
           <p className="max-w-xl text-sm leading-relaxed text-[#35465A] sm:text-base xl:pb-1">{copy.intro}</p>

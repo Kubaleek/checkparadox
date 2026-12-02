@@ -16,8 +16,10 @@ vi.mock("@/ui/atoms/navigation-menu", () => ({
  describe("NavbarDesktop", () => {
   it("renders section navigation links with valid page anchors", () => {
     render(<NavbarDesktop copy={NAVBAR_TEXT.en} locale="en" onLocaleChange={vi.fn()} />);
-    for (const id of ["practice", "how-we-work", "app", "collaboration"]) {
-      expect(screen.getAllByRole("link").some((link) => link.getAttribute("href") === `/en#${id}`)).toBe(true);
+    for (const [id, label] of [["practice", "Practice"], ["how-we-work", "How it works"], ["app", "App"], ["collaboration", "Collaboration"]]) {
+      const link = screen.getAllByRole("link", { name: label }).find((item) => item.getAttribute("href") === `/en#${id}`);
+      expect(link).toBeDefined();
+      expect(link).toHaveTextContent(label);
     }
   });
 });

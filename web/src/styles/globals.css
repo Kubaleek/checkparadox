@@ -4,92 +4,13 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter_18pt-Light.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter_18pt-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter_18pt-Medium.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter_18pt-SemiBold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Inter";
-  src: url("../fonts/Inter_18pt-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("../fonts/PlusJakartaSans-Light.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 300;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("../fonts/PlusJakartaSans-Regular.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("../fonts/PlusJakartaSans-Medium.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("../fonts/PlusJakartaSans-SemiBold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Plus Jakarta Sans";
-  src: url("../fonts/PlusJakartaSans-Bold.ttf") format("truetype");
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-}
 
 :root {
   color-scheme: light;
 
-  --color-primary: #e87524;
+  --color-primary: #1e3a5f;
   /* Bright terracotta is decorative only; use --color-primary for text on light surfaces. */
-  --color-primary-bright: #f29a50;
+  --color-primary-bright: #e87524;
   --color-secondary: #1e3a5f;
   --color-tertiary: #426b99;
   --color-neutral: #f4f7fb;
@@ -111,15 +32,15 @@
   --muted: #e6edf5;
   --muted-foreground: #526174;
   --accent: #faeadb;
-  --accent-foreground: #a84d12;
+  --accent-foreground: #93400a;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
   --border: #c8d4e2;
   --input: #c8d4e2;
   --ring: var(--color-secondary);
 
-  --font-sans: "Inter", Arial, sans-serif;
-  --font-heading: "Plus Jakarta Sans", Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-heading: var(--font-plus-jakarta-sans), Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --text-xs: 0.75rem;
@@ -185,8 +106,8 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
-  --font-sans: "Inter", Arial, sans-serif;
-  --font-heading: "Plus Jakarta Sans", Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-heading: var(--font-plus-jakarta-sans), Arial, sans-serif;
   --font-mono: var(--font-mono);
   --radius-sm: var(--radius-sm);
   --radius-md: var(--radius-md);
