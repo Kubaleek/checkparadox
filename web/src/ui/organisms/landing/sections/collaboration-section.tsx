@@ -37,7 +37,7 @@ export function CollaborationSection({
     <Reveal as="section" id="collaboration" aria-labelledby="collaboration-title" className="relative isolate overflow-hidden scroll-mt-24 border-t border-[#172638]/10 bg-[#F4F7FB] px-5 py-24 sm:px-8">
       <Container padding="none" className="relative">
         <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#A84D12] sm:text-sm">{copy.eyebrow}</p>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#93400A] sm:text-sm">{copy.eyebrow}</p>
           <Heading id="collaboration-title" size="xl" className="mt-5 text-balance leading-[1.04] tracking-tighter sm:text-5xl lg:text-6xl">{copy.title}</Heading>
           <Paragraph size="base" measure="wide" className="mx-auto mt-6 text-pretty leading-7 text-[#172638]/85 sm:text-lg sm:leading-8">{copy.intro}</Paragraph>
         </header>
@@ -62,11 +62,11 @@ export function CollaborationSection({
           <InvitationArtwork />
           <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div className="max-w-2xl">
-              <p className="font-mono text-xs font-bold tracking-[.18em] text-[#E87524]">PARADOX / OPEN CALL</p>
+              <p className="font-mono text-xs font-bold tracking-[.18em] text-[#93400A]">PARADOX / OPEN CALL</p>
               <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] text-[#172638] sm:text-3xl">{copy.inviteTitle}</h3>
               <p className="mt-3 max-w-xl text-sm leading-6 text-[#172638]/80 sm:text-base">{copy.inviteText}</p>
             </div>
-            <a href={contactHref ?? `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ""}`} aria-label={copy.ctaLabel} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#162F4C] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E87524] motion-reduce:transition-none">
+            <a href={contactHref ?? `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ""}`} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#162F4C] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E87524] motion-reduce:transition-none">
               {copy.cta}
               <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-3 h-4 w-4" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </a>

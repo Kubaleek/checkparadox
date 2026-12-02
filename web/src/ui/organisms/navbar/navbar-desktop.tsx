@@ -19,7 +19,7 @@ type NavbarDesktopProps = Readonly<{
 }>;
 
 const itemClass =
-  "editorial-interactive inline-flex h-10 w-max items-center justify-center rounded-full px-2.5 text-xs font-medium text-[#172638]/80 transition-colors hover:bg-primary/15! hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] xl:px-3 lg:text-sm";
+  "editorial-interactive inline-flex h-10 w-max items-center justify-center rounded-full px-2.5 text-xs font-medium text-[#172638]/80 transition-colors hover:bg-[#1E3A5F]/10! hover:text-[#93400A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E3A5F] xl:px-3 lg:text-sm";
 
 function SectionLinks({ copy, locale }: Readonly<{ copy: NavbarCopy; locale: "en" | "pl" }>) {
   return (
@@ -53,7 +53,7 @@ function Actions({
     <div className="flex shrink-0 items-center justify-end gap-3">
       <LanguageSwitcher label={copy.language} locale={locale} onSelect={onLocaleChange} />
       <Link
-        className="editorial-interactive group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#D9651A]/95 px-4 text-sm font-semibold leading-tight text-[#F4F7FB] transition-colors hover:bg-[#D9651A] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#172638] motion-reduce:transition-none"
+        className="editorial-interactive group inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[#1E3A5F] px-4 text-sm font-semibold leading-tight text-[#F4F7FB] transition-colors hover:bg-[#162F4C] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#172638] motion-reduce:transition-none"
         href={localizedHref(locale, "/#collaboration")}
       >
         <span>{copy.updates}</span>

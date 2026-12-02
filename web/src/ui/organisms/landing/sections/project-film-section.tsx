@@ -47,7 +47,7 @@ export function ProjectFilmSection({ locale }: ProjectFilmSectionProps) {
 
       <div className="relative mx-auto grid w-full max-w-368 items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[minmax(12rem,0.72fr)_minmax(30rem,1.8fr)_minmax(12rem,0.72fr)] lg:gap-8 lg:py-24">
         <RevealItem className="relative z-10 lg:pr-2">
-          <p className="mb-5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#E87524]">
+          <p className="mb-5 text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-[#93400A]">
             {SECTION_LABELS[locale].projectFilm}
           </p>
           <h2

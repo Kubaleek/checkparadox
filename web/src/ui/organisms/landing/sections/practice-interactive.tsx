@@ -22,7 +22,7 @@ export function PracticeInteractive({ locale }: Readonly<{ locale: Locale }>) {
               return (
                 <li key={step.label}>
                   <button type="button" aria-pressed={selected} onClick={() => setStage(index as PracticeStage)} className={`editorial-interactive group flex min-h-12 w-full items-center gap-3 rounded-xl border px-3 py-2 text-left transition-colors motion-reduce:transition-none focus-visible:outline focus-visible:outline-offset-3 focus-visible:outline-[#1E3A5F] sm:min-h-14 sm:px-4 ${selected ? "border-[#1E3A5F] bg-[#1E3A5F] text-[#F4F7FB]" : "border-[#1E3A5F]/20 bg-white/45 text-[#172638] hover:border-[#1E3A5F]/55 hover:bg-white/80"}`}>
-                    <span className={`font-mono text-xs font-bold sm:text-sm ${selected ? "text-[#F8D8B5]" : "text-[#A84D12]"}`}>0{index + 1}</span>
+                    <span className={`font-mono text-xs font-bold sm:text-sm ${selected ? "text-[#F8D8B5]" : "text-[#93400A]"}`}>0{index + 1}</span>
                     <span className="flex-1 text-base font-semibold sm:text-lg">{step.label}</span>
                     <ArrowRight aria-hidden="true" className={`size-4 ${selected ? "text-[#F8D8B5]" : "text-[#1E3A5F]"}`} />
                   </button>
@@ -37,7 +37,7 @@ export function PracticeInteractive({ locale }: Readonly<{ locale: Locale }>) {
         <div className="relative isolate aspect-[1.48/1] w-full overflow-hidden rounded-3xl sm:rounded-[1.75rem] xl:aspect-auto xl:h-[min(100%,40rem)] xl:min-h-0">
           <PracticeArtwork stage={stage} />
           <article className="absolute left-1/2 top-1/2 z-10 flex w-[78%] max-w-140 -translate-x-1/2 -translate-y-1/2 flex-col items-start gap-2 rounded-2xl border border-[#1E3A5F]/20 bg-[#F4F7FB] p-4 shadow-[0_14px_36px_rgba(28,30,29,0.16)] sm:w-[68%] sm:gap-3 sm:rounded-3xl sm:p-6 xl:p-7">
-            <p className="rounded-full bg-[#E87524]/10 px-3 py-1 text-[0.68rem] font-bold text-[#A84D12] sm:text-xs">{copy.fiction}</p>
+            <p className="rounded-full bg-[#E87524]/10 px-3 py-1 text-[0.68rem] font-bold text-[#93400A] sm:text-xs">{copy.fiction}</p>
             <h3 className="font-heading text-base font-semibold leading-relaxed tracking-[-0.02em] sm:text-xl lg:text-2xl">{copy.post}</h3>
             <p className="border-l-[3px] border-[#E87524] pl-3 text-sm font-medium leading-relaxed text-[#A84D12] sm:text-base">“{copy.pressure}”</p>
             <p className="text-xs leading-relaxed text-[#35465A] sm:text-sm">{copy.sourceHint}</p>
