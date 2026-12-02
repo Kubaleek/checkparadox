@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { NotFoundView } from "./[locale]/not-found";
+import { NotFoundView } from "./not-found";
+
 
 describe("localized 404 view", () => {
   it("renders English recovery links", () => {
