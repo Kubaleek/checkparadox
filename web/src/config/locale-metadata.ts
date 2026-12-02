@@ -12,8 +12,8 @@ export const LOCALE_TEXT = {
   },
   pl: {
     title: "Paradox",
-    imageAlt: "Polski baner Paradox o rozpoznawaniu manipulacji AI i oszustw online",
-    socialImage: "/og-image-pl.svg",
+    imageAlt: "Paradox: cyfrowe kompetencje, rozpoznawanie manipulacji AI i weryfikacja źródeł",
+    socialImage: "/og-image-pl.png",
     description: "Paradox uczy osoby w każdym wieku sprawdzania faktów i źródeł, rozpoznawania manipulacji AI oraz świadomego reagowania w sieci.",
     openGraphLocale: "pl_PL",
     keywords: ["Paradox", "kompetencje cyfrowe", "weryfikacja informacji", "edukacja medialna", "bezpieczeństwo w sieci"],
@@ -38,7 +38,7 @@ export function createLocaleMetadata(locale: Locale): Metadata {
       description: copy.description,
       locale: copy.openGraphLocale,
       alternateLocale: locale === "en" ? ["pl_PL"] : ["en_US"],
-      images: [{ url: copy.socialImage, width: 1600, height: 840, alt: copy.imageAlt }],
+      images: [{ url: copy.socialImage, width: locale === "pl" ? 1200 : 1600, height: locale === "pl" ? 630 : 840, alt: copy.imageAlt }],
     },
     twitter: {
       card: "summary_large_image",
