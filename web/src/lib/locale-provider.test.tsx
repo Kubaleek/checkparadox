@@ -5,7 +5,10 @@ import { LanguageSwitcher } from "@/ui/atoms/language-switcher";
 import { HomeSections } from "@/ui/organisms/landing/home-sections";
 
 const navigation = vi.hoisted(() => ({ refresh: vi.fn() }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: navigation.refresh }) }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ refresh: navigation.refresh }),
+}));
 
 vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a> }));
 vi.mock("next/image", () => ({ default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => <span aria-label={props.alt ?? "image"} /> }));

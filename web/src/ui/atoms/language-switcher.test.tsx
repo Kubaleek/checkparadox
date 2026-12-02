@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "./language-switcher";
 const { prefetch } = vi.hoisted(() => ({ prefetch: vi.fn() }));
 
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/en",
+  usePathname: () => "/",
   useRouter: () => ({ prefetch }),
 }));
 
@@ -30,6 +30,6 @@ describe("LanguageSwitcher", () => {
 
     fireEvent.pointerEnter(screen.getByRole("button", { name: "Polski" }));
 
-    expect(prefetch).toHaveBeenCalledWith("/pl");
+    expect(prefetch).toHaveBeenCalledWith("/");
   });
 });

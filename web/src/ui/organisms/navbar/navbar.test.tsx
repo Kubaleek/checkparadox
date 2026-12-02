@@ -5,10 +5,10 @@ import { NAVBAR_TEXT } from "./navbar-copy";
 
 vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a> }));
 vi.mock("next/navigation", () => ({
-  usePathname: () => "/en",
+  usePathname: () => "/",
   useRouter: () => ({ prefetch: vi.fn(), push: vi.fn() }),
 }));
-vi.mock("@/ui/atoms/logo", () => ({ Logo: () => <span>Paradox</span> }));
+vi.mock("@/ui/atoms/logo", () => ({ Logo: () => <span>CheckParadox</span> }));
 vi.mock("@/ui/molecules/social-links", () => ({ SocialLinks: () => <div aria-label="Social links" /> }));
 vi.mock("@/ui/atoms/navigation-menu", () => ({
   NavigationMenu: ({ children, ...props }: React.HTMLAttributes<HTMLElement>) => <nav {...props}>{children}</nav>,
@@ -21,7 +21,7 @@ vi.mock("@/ui/atoms/navigation-menu", () => ({
   it("renders section navigation links with valid page anchors", () => {
     render(<NavbarDesktop copy={NAVBAR_TEXT.en} locale="en" onLocaleChange={vi.fn()} />);
     for (const [id, label] of [["practice", "Practice"], ["how-we-work", "How it works"], ["app", "App"], ["collaboration", "Collaboration"]]) {
-      const link = screen.getAllByRole("link", { name: label }).find((item) => item.getAttribute("href") === `/en#${id}`);
+      const link = screen.getAllByRole("link", { name: label }).find((item) => item.getAttribute("href") === `/#${id}`);
       expect(link).toBeDefined();
       expect(link).toHaveTextContent(label);
     }
