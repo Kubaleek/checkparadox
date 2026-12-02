@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <pattern id="right-dots" x="610" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#D9E6F5" fill-opacity=".14"/>
+    </pattern>
+    <linearGradient id="orange-face" x1="724" y1="226" x2="847" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFAB68"/>
+      <stop offset=".52" stop-color="#F58A49"/>
+      <stop offset="1" stop-color="#E87524"/>
+    </linearGradient>
+    <linearGradient id="blue-face" x1="844" y1="226" x2="967" y2="400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9DDF2"/>
+      <stop offset=".55" stop-color="#9BB8D8"/>
+      <stop offset="1" stop-color="#7296BE"/>
+    </linearGradient>
+    <linearGradient id="hex-edge-orange" x1="716" y1="270" x2="847" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C9531B"/>
+      <stop offset="1" stop-color="#8E3718"/>
+    </linearGradient>
+    <linearGradient id="hex-edge-blue" x1="835" y1="270" x2="970" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6385AA"/>
+      <stop offset="1" stop-color="#3D5E82"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="#1E3A5F"/>
+  <path d="M610 0H1200V630H610Z" fill="url(#right-dots)"/>
+
+  <!-- Brand wordmark and P monogram -->
+  <text x="76" y="72" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="4">PARADOX</text>
+  <g transform="translate(78 96)">
+    <path d="M0 0H35C57 0 70 12 70 32C70 52 57 64 35 64H25V91H0V0ZM25 22V42H35C42 42 46 39 46 32C46 25 42 22 35 22H25Z" fill="#FFFFFF"/>
+    <rect x="38" y="26" width="9" height="9" rx="1.5" fill="#E87524"/>
+  </g>
+  <path d="M78 208H164" stroke="#E87524" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Clear text block, kept entirely left of the graphic field -->
+  <text x="76" y="286" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing=".2">PARADOX: CYFROWE</text>
+  <text x="76" y="324" fill="#FFFFFF" font-family="Arial, Helvetica, sans-serif" font-size="27" font-weight="700" letter-spacing=".2">KOMPETENCJE</text>
+  <text x="76" y="377" fill="#DCE7F3" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">Rozpoznawanie manipulacji AI</text>
+  <text x="76" y="405" fill="#DCE7F3" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400">i weryfikacja faktów w sieci.</text>
+  <text x="76" y="526" fill="#B8CDE3" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="400" letter-spacing=".4">paradox.edu.pl</text>
+
+  <!-- Right-side verification system -->
+  <g stroke="#E7F0F9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M618 312H689" stroke-dasharray="4 7" stroke-opacity=".74"/>
+    <path d="M1047 312H1130" stroke-dasharray="4 7" stroke-opacity=".74"/>
+    <path d="M908 95V162M908 468V535" stroke-dasharray="4 8" stroke-opacity=".52"/>
+    <path d="M688 128V108H708M1108 496V516H1128" stroke-opacity=".8"/>
+    <path d="M662 186h18m-9-9v18M1118 436h18m-9-9v18" stroke-opacity=".72"/>
+  </g>
+
+  <!-- Speech bubbles icon -->
+  <g transform="translate(625 270)" stroke="#DCE7F3" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 7C5 3.7 7.7 1 11 1h42c3.3 0 6 2.7 6 6v25c0 3.3-2.7 6-6 6H29L17 48v-10h-6c-3.3 0-6-2.7-6-6V7Z" fill="#263F5E"/>
+    <path d="M17 15h29M17 23h22"/>
+    <path d="M17 37v9l12-9" fill="#263F5E"/>
+    <path d="M14 11c0-3.3 2.7-6 6-6h34" stroke="#E87524" stroke-opacity=".85"/>
+  </g>
+
+  <!-- Fine circular frame and crosshairs -->
+  <circle cx="908" cy="312" r="191" stroke="#E8F0F8" stroke-opacity=".78" stroke-width="1.7"/>
+  <circle cx="908" cy="312" r="170" stroke="#DCE7F3" stroke-opacity=".25" stroke-width="1.2" stroke-dasharray="3 8"/>
+  <path d="M908 121V198M908 426V503M717 312H786M1030 312H1099" stroke="#E8F0F8" stroke-opacity=".63" stroke-width="1.5" stroke-dasharray="4 7"/>
+  <path d="M775 179l15 15M1026 430l15 15M1041 179l-15 15M790 430l-15 15" stroke="#E8F0F8" stroke-opacity=".45" stroke-width="1.4"/>
+
+  <!-- Interlocked hexagons with shaded edges for a dimensional effect -->
+  <path d="M730 311L783 221H883L936 311L883 401H783L730 311Z" transform="translate(0 8)" fill="none" stroke="url(#hex-edge-orange)" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M851 311L904 221H1004L1057 311L1004 401H904L851 311Z" transform="translate(0 8)" fill="none" stroke="url(#hex-edge-blue)" stroke-width="17" stroke-linejoin="round"/>
+  <path d="M730 311L783 221H883L936 311L883 401H783L730 311Z" fill="#233D5C" stroke="url(#orange-face)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M851 311L904 221H1004L1057 311L1004 401H904L851 311Z" fill="#263F5E" stroke="url(#blue-face)" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M756 310L796 243H875" stroke="#FFD0A9" stroke-opacity=".85" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M878 310L918 243H997" stroke="#F2F7FC" stroke-opacity=".86" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M961 315l19 19 39-45" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Document and magnifying glass icon -->
+  <g transform="translate(1105 276)" stroke="#DCE7F3" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 5c0-2.2 1.8-4 4-4h24l12 12v38c0 2.2-1.8 4-4 4H8c-2.2 0-4-1.8-4-4V5Z" fill="#263F5E"/>
+    <path d="M32 1v13h12M12 22h18M12 29h13"/>
+    <circle cx="31" cy="38" r="9" fill="#1E3A5F" stroke="#E87524"/>
+    <path d="m37.5 44.5 7 7" stroke="#E87524" stroke-width="3"/>
+  </g>
+
+  <circle cx="908" cy="121" r="4.5" fill="#E87524"/>
+  <circle cx="1099" cy="312" r="4.5" fill="#DCE7F3"/>
+  <circle cx="908" cy="503" r="4.5" fill="#E87524"/>
+  <circle cx="717" cy="312" r="4.5" fill="#DCE7F3"/>
+</svg>
