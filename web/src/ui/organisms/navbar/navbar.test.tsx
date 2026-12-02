@@ -4,6 +4,10 @@ import { NavbarDesktop } from "./navbar-desktop";
 import { NAVBAR_TEXT } from "./navbar-copy";
 
 vi.mock("next/link", () => ({ default: ({ href, children, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement>) => <a href={href} {...props}>{children}</a> }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en",
+  useRouter: () => ({ prefetch: vi.fn(), push: vi.fn() }),
+}));
 vi.mock("@/ui/atoms/logo", () => ({ Logo: () => <span>Paradox</span> }));
 vi.mock("@/ui/molecules/social-links", () => ({ SocialLinks: () => <div aria-label="Social links" /> }));
 vi.mock("@/ui/atoms/navigation-menu", () => ({
