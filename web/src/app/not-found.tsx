@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { Suspense } from "react";
 import type { Locale } from "@/lib/LocaleProvider";
 import { LOCALE_COOKIE, isLocale } from "@/lib/locale";
 
@@ -39,8 +40,8 @@ export function NotFoundView({ locale }: Readonly<{ locale: Locale }>) {
           <h1 id="not-found-title" className="mx-auto mt-8 max-w-xl text-balance font-heading text-3xl font-semibold leading-tight tracking-[-.045em] text-[#1C1E1D] sm:text-5xl">{copy.title}</h1>
           <p className="mx-auto mt-5 max-w-lg text-base leading-7 text-[#1C1E1D]/80 sm:text-lg">{copy.message}</p>
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href={`/${locale}`} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#214E43] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183D34] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#B8432E] motion-reduce:transition-none">{copy.home}</Link>
-            <Link href={`/${locale}#practice`} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#214E43]/35 bg-[#F7F4EE] px-6 py-3 text-sm font-semibold text-[#1C1E1D] transition-colors hover:border-[#B8432E] hover:text-[#B8432E] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#B8432E] motion-reduce:transition-none">{copy.practice}</Link>
+            <Link href={`/`} className="inline-flex min-h-12 items-center justify-center rounded-lg bg-[#214E43] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#183D34] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#B8432E] motion-reduce:transition-none">{copy.home}</Link>
+            <Link href={`/#practice`} className="inline-flex min-h-12 items-center justify-center rounded-lg border border-[#214E43]/35 bg-[#F7F4EE] px-6 py-3 text-sm font-semibold text-[#1C1E1D] transition-colors hover:border-[#B8432E] hover:text-[#B8432E] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#B8432E] motion-reduce:transition-none">{copy.practice}</Link>
           </div>
         </div>
       </div>
@@ -48,9 +49,17 @@ export function NotFoundView({ locale }: Readonly<{ locale: Locale }>) {
   );
 }
 
-export default async function NotFound() {
+async function LocalizedNotFound() {
   const cookieStore = await cookies();
   const localeValue = cookieStore.get(LOCALE_COOKIE)?.value;
   const locale: Locale = isLocale(localeValue) ? localeValue : "en";
   return <NotFoundView locale={locale} />;
+}
+
+export default function NotFound() {
+  return (
+    <Suspense fallback={<NotFoundView locale="en" />}>
+      <LocalizedNotFound />
+    </Suspense>
+  );
 }
