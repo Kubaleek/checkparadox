@@ -9,7 +9,7 @@ export type FooterCopy = Readonly<{
   howWeWork: string;
   collaboration: string;
   app: string;
-  practice: string;
+  signals: string;
   top: string;
   language: string;
   rights: string;
@@ -26,7 +26,7 @@ export const FOOTER_COPY: Record<Locale, FooterCopy> = {
     howWeWork: "Jak działamy",
     collaboration: "Współpraca",
     app: "Aplikacja",
-    practice: "Praktyka",
+    signals: "AI i sieć",
     top: "Wróć na górę",
     language: "Wybierz język",
     rights: "Wszelkie prawa zastrzeżone.",
@@ -41,7 +41,7 @@ export const FOOTER_COPY: Record<Locale, FooterCopy> = {
     howWeWork: "How we work",
     collaboration: "Collaboration",
     app: "App",
-    practice: "Practise",
+    signals: "AI & the network",
     top: "Back to top",
     language: "Choose language",
     rights: "All rights reserved.",

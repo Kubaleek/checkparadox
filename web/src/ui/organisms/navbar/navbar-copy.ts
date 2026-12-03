@@ -4,7 +4,7 @@ export type NavbarCopy = Readonly<{
   navigation: string;
   home: string;
   language: string;
-  practice: string;
+  signals: string;
   method: string;
   app: string;
   collaboration: string;
@@ -18,7 +18,7 @@ export const NAVBAR_TEXT = {
     navigation: "Main navigation",
     home: "Paradox home",
     language: "Choose language",
-    practice: "Practice",
+    signals: "AI & the network",
     method: "How it works",
     app: "App",
     collaboration: "Collaboration",
@@ -30,7 +30,7 @@ export const NAVBAR_TEXT = {
     navigation: "Nawigacja główna",
     home: "Paradox, strona główna",
     language: "Wybierz język",
-    practice: "Praktyka",
+    signals: "AI i sieć",
     method: "Jak działamy",
     app: "Aplikacja",
     collaboration: "Współpraca",

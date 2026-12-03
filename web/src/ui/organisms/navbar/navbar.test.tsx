@@ -20,7 +20,7 @@ vi.mock("@/ui/atoms/navigation-menu", () => ({
  describe("NavbarDesktop", () => {
   it("renders section navigation links with valid page anchors", () => {
     render(<NavbarDesktop copy={NAVBAR_TEXT.en} locale="en" onLocaleChange={vi.fn()} />);
-    for (const [id, label] of [["practice", "Practice"], ["how-we-work", "How it works"], ["app", "App"], ["collaboration", "Collaboration"]]) {
+    for (const [id, label] of [["signal-literacy", "AI & the network"], ["how-we-work", "How it works"], ["app", "App"], ["collaboration", "Collaboration"]]) {
       const link = screen.getAllByRole("link", { name: label }).find((item) => item.getAttribute("href") === `/#${id}`);
       expect(link).toBeDefined();
       expect(link).toHaveTextContent(label);

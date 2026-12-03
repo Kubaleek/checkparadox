@@ -1,7 +1,7 @@
 import type { Locale } from "@/lib/LocaleProvider";
 import { COLLABORATION_COPY } from "@/content/collaboration";
 import { CategoryMark, InvitationArtwork, OriginMark } from "@/artwork";
-import { Container, Heading, Paragraph, Reveal, RevealItem } from "@/ui/atoms";
+import { Reveal, RevealItem } from "@/ui/atoms";
 
 type CollaborationSectionProps = Readonly<{
   locale: Locale;
@@ -12,16 +12,36 @@ type CollaborationSectionProps = Readonly<{
 type Category = (typeof COLLABORATION_COPY)[Locale]["categories"][number];
 const COPY = COLLABORATION_COPY;
 
-function CategoryTile({ category }: Readonly<{ category: Category }>) {
-  const color = category.color === "green" ? "#1E3A5F" : "#E87524";
+function LogoSlot({ locale, index }: Readonly<{ locale: Locale; index: number }>) {
   return (
-    <article className="editorial-interactive relative flex min-h-33 items-center gap-4 border-t border-[#172638]/20 bg-[#F4F7FB] px-3 py-5 hover:border-t-[#1E3A5F] sm:min-h-37.5 sm:gap-5 sm:px-5">
-      <CategoryMark category={category} />
-      <div className="min-w-0">
-        <p className="font-mono text-[10px] font-bold uppercase tracking-[.18em]" style={{ color }}>OPEN / {category.number}</p>
-        <h3 className="mt-2 text-lg font-semibold leading-tight tracking-[-.02em] text-[#172638] sm:text-xl">{category.title}</h3>
+    <div
+      aria-label={locale === "pl" ? `Miejsce na logo partnera ${index}` : `Partner logo slot ${index}`}
+      className="flex aspect-[2/1] w-full min-w-0 items-center justify-center gap-1 overflow-hidden rounded-xl border border-dashed border-[#C8D4E2] bg-[#F4F7FB] px-2 py-2 sm:gap-2"
+    >
+      <svg aria-hidden="true" viewBox="0 0 48 32" className="h-auto max-h-[65%] w-10 max-w-[42%] shrink-0 text-[#426B99]/65 sm:w-12" fill="none">
+        <rect x="3" y="3" width="42" height="26" rx="5" stroke="currentColor" strokeWidth="1.5" strokeDasharray="3 3" />
+        <path d="M13 21 20 14l5 5 4-4 7 7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="31" cy="11" r="2" fill="#E87524" />
+      </svg>
+      <span className="min-w-0 break-words font-mono text-[9px] font-bold uppercase tracking-[0.08em] text-[#526174] sm:text-[10px]">{locale === "pl" ? "LOGO" : "LOGO"}</span>
+    </div>
+  );
+}
+
+function CategoryCard({ category, locale, index }: Readonly<{ category: Category; locale: Locale; index: number }>) {
+  return (
+    <article className="relative flex min-w-0 flex-col gap-3 rounded-2xl border border-[#C8D4E2] bg-white p-4 shadow-[0_10px_30px_rgba(23,38,56,0.045)] sm:gap-4 sm:p-5 lg:p-4">
+      <div className="flex min-w-0 items-start gap-3">
+        <CategoryMark category={category} />
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <span className="font-mono text-xs font-bold tracking-[0.1em] text-[#93400A] sm:text-sm">{category.number} / {locale === "pl" ? "PARTNERSTWO" : "PARTNERSHIP"}</span>
+          <h3 className="break-words font-heading text-xl font-semibold leading-snug text-[#172638] sm:text-2xl">{category.title}</h3>
+        </div>
       </div>
-      <svg aria-hidden="true" viewBox="0 0 24 24" className="absolute bottom-0 right-2 h-5 w-5 translate-y-1/2 bg-[#F4F7FB]" fill="none"><path d="M12 2v20M2 12h20" stroke={color} strokeWidth="1.5" /></svg>
+      <div className="grid min-w-0 grid-cols-2 gap-2 border-t border-[#C8D4E2] pt-3 sm:gap-3 sm:pt-4" aria-label={locale === "pl" ? "Miejsca na logotypy partnerów" : "Partner logo spaces"}>
+        <LogoSlot locale={locale} index={index * 2 + 1} />
+        <LogoSlot locale={locale} index={index * 2 + 2} />
+      </div>
     </article>
   );
 }
@@ -34,45 +54,42 @@ export function CollaborationSection({
   const copy = COPY[locale];
 
   return (
-    <Reveal as="section" id="collaboration" aria-labelledby="collaboration-title" className="relative isolate overflow-hidden scroll-mt-24 border-t border-[#172638]/10 bg-[#F4F7FB] px-5 py-24 sm:px-8">
-      <Container padding="none" className="relative">
-        <header className="mx-auto mb-14 max-w-4xl text-center sm:mb-16">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#93400A] sm:text-sm">{copy.eyebrow}</p>
-          <Heading id="collaboration-title" size="xl" className="mt-5 text-balance leading-[1.04] tracking-tighter sm:text-5xl lg:text-6xl">{copy.title}</Heading>
-          <Paragraph size="base" measure="wide" className="mx-auto mt-6 text-pretty leading-7 text-[#172638]/85 sm:text-lg sm:leading-8">{copy.intro}</Paragraph>
-        </header>
+    <Reveal as="section" id="collaboration" aria-labelledby="collaboration-title" className="relative isolate scroll-mt-24 overflow-hidden border-t border-[#172638]/10 bg-[#F4F7FB] px-5 py-10 text-[#172638] sm:px-8 sm:py-12 lg:py-16">
+      <div className="relative mx-auto flex w-full max-w-7xl min-w-0 flex-col gap-6 sm:gap-7 lg:gap-9">
+        <RevealItem as="header" className="flex min-w-0 flex-col items-start gap-4">
+          <p className="font-mono text-xs font-bold uppercase tracking-[0.16em] text-[#93400A] sm:text-sm">{copy.eyebrow}</p>
+          <h2 id="collaboration-title" className="max-w-4xl break-words font-heading text-3xl font-semibold leading-[1.05] tracking-[-0.045em] sm:text-4xl lg:text-6xl">{copy.title}</h2>
+          <p className="max-w-3xl text-base leading-relaxed text-[#526174] sm:text-lg">{copy.intro}</p>
+        </RevealItem>
 
-        <div className="grid items-start gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-x-16">
-          <div className="min-w-0">
-            <p className="mb-2 font-mono text-xs font-bold uppercase tracking-[.16em] text-[#1E3A5F]">{copy.originLabel}</p>
-            <OriginMark logoSrc={logoSrc} />
-            <p className="mt-3 max-w-md text-sm leading-6 text-[#172638]/70">{copy.originNote}</p>
-          </div>
-
-          <div className="grid grid-cols-1 gap-x-8 sm:grid-cols-2 sm:gap-x-8">
+        <div className="flex min-w-0 flex-col items-start gap-4 sm:gap-5">
+          <RevealItem className="w-full">
+            <article className="flex min-h-28 w-full max-w-md min-w-0 items-center justify-center rounded-3xl border border-[#C8D4E2] bg-white px-6 py-4 shadow-[0_12px_32px_rgba(23,38,56,0.045)] sm:min-h-32 sm:px-8">
+              <OriginMark logoSrc={logoSrc} />
+            </article>
+          </RevealItem>
+          <div className="grid w-full min-w-0 grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:gap-5">
             {copy.categories.map((category, index) => (
-              <RevealItem key={category.number} index={index} staggerMs={75}>
-                <CategoryTile category={category} />
+              <RevealItem key={category.number} index={index} staggerMs={70} className="min-w-0">
+                <CategoryCard category={category} locale={locale} index={index} />
               </RevealItem>
             ))}
           </div>
         </div>
 
-        <div className="relative isolate mt-14 overflow-hidden border-y border-[#1E3A5F]/25 bg-[#F4F7FB] px-6 py-8 sm:mt-20 sm:px-10 sm:py-10">
+        <RevealItem className="relative isolate flex min-w-0 flex-col gap-4 overflow-hidden rounded-3xl border border-[#C8D4E2] bg-white p-5 shadow-[0_12px_32px_rgba(23,38,56,0.05)] sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:p-6 lg:px-8 lg:py-7">
           <InvitationArtwork />
-          <div className="relative z-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
-            <div className="max-w-2xl">
-              <p className="font-mono text-xs font-bold tracking-[.18em] text-[#93400A]">PARADOX / OPEN CALL</p>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-.035em] text-[#172638] sm:text-3xl">{copy.inviteTitle}</h3>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-[#172638]/80 sm:text-base">{copy.inviteText}</p>
-            </div>
-            <a href={contactHref ?? `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ""}`} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-lg bg-[#1E3A5F] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#162F4C] focus-visible:outline focus-visible:outline-offset-4 focus-visible:outline-[#E87524] motion-reduce:transition-none">
-              {copy.cta}
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="ml-3 h-4 w-4" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-            </a>
+          <div className="relative z-10 flex min-w-0 flex-col gap-2.5">
+            <p className="font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#93400A]">PARADOX / OPEN CALL</p>
+            <h3 className="break-words font-heading text-2xl font-semibold leading-tight tracking-[-0.035em] text-[#172638] sm:text-3xl">{copy.inviteTitle}</h3>
+            <p className="max-w-2xl text-sm leading-relaxed text-[#526174] sm:text-base">{copy.inviteText}</p>
           </div>
-        </div>
-      </Container>
+          <a aria-label={copy.ctaLabel} href={contactHref ?? `mailto:${process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? ""}`} className="relative z-10 inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-3 rounded-xl bg-[#1E3A5F] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#162F4C] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E87524] sm:w-auto sm:px-6">
+            <span>{copy.cta}</span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </a>
+        </RevealItem>
+      </div>
     </Reveal>
   );
 }
