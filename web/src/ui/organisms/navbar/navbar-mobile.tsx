@@ -27,7 +27,7 @@ export function NavbarMobile({
     <Drawer open={open} onOpenChange={setOpen} swipeDirection="right">
       <nav
         aria-label={copy.navigation}
-        className="relative mx-auto grid h-17 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center rounded-2xl border border-[#172638]/10 bg-[#F4F7FB]/90 px-3 shadow-[0_8px_30px_rgba(28,30,29,0.06)] backdrop-blur-xl sm:h-19 sm:rounded-full sm:px-6"
+        className="relative mx-auto grid h-17 w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center rounded-2xl border border-[#172638]/10 bg-[#F4F7FB] px-3 shadow-[0_8px_30px_rgba(28,30,29,0.06)]  sm:h-19 sm:rounded-full sm:px-6"
       >
         <Link
           aria-label={copy.home}
@@ -73,7 +73,7 @@ export function NavbarMobile({
         </div>
 
         <ul className="flex flex-col gap-1 py-4">
-          <li><Link href={localizedHref(locale, "/#practice")} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-base font-medium text-[#172638] hover:bg-white/70">{copy.practice}</Link></li>
+          <li><Link href={localizedHref(locale, "/#signal-literacy")} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-base font-medium text-[#172638] hover:bg-white/70">{copy.signals}</Link></li>
           <li><Link href={localizedHref(locale, "/#how-we-work")} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-base font-medium text-[#172638] hover:bg-white/70">{copy.method}</Link></li>
           <li><Link href={localizedHref(locale, "/#app")} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-base font-medium text-[#172638] hover:bg-white/70">{copy.app}</Link></li>
           <li><Link href={localizedHref(locale, "/#collaboration")} onClick={() => setOpen(false)} className="block rounded-xl px-3 py-3 text-base font-medium text-[#172638] hover:bg-white/70">{copy.collaboration}</Link></li>

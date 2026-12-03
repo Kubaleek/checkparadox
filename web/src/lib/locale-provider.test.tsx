@@ -20,8 +20,11 @@ vi.mock("@/artwork", () => ({
   InvitationArtwork: () => null,
   OriginMark: () => null,
   FieldMap: () => null,
-  PracticeArtwork: () => null,
   StoreMark: () => null,
+  NetworkArtwork: () => null,
+  SignalPathArtwork: () => null,
+  SpeedArtwork: () => null,
+  SyntheticArtwork: () => null,
 }));
 vi.mock("@/artwork/team", () => ({ MemberEmblem: () => null, PortraitFrame: () => null, SocialIcon: () => null }));
 vi.mock("@/artwork/footer", () => ({ CloseArtwork: () => null }));
