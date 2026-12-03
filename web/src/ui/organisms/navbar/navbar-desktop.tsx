@@ -24,7 +24,7 @@ const itemClass =
 function SectionLinks({ copy, locale }: Readonly<{ copy: NavbarCopy; locale: "en" | "pl" }>) {
   return (
     <div className="flex items-center gap-1">
-      <Link href={localizedHref(locale, "/#practice")} className={itemClass}>{copy.practice}</Link>
+      <Link href={localizedHref(locale, "/#signal-literacy")} className={itemClass}>{copy.signals}</Link>
       <Link href={localizedHref(locale, "/#how-we-work")} className={itemClass}>{copy.method}</Link>
       <Link href={localizedHref(locale, "/#app")} className={itemClass}>{copy.app}</Link>
       <Link href={localizedHref(locale, "/#collaboration")} className={itemClass}>{copy.collaboration}</Link>
@@ -89,8 +89,8 @@ export function NavbarDesktop({
         </NavigationMenuItem>
 
         <NavigationMenuItem className="col-start-2 flex items-center justify-end gap-1.5 pr-3">
-          <NavigationMenuLink render={<Link href={localizedHref(locale, "/#practice")} />} className={itemClass}>
-            {copy.practice}
+          <NavigationMenuLink render={<Link href={localizedHref(locale, "/#signal-literacy")} />} className={itemClass}>
+            {copy.signals}
           </NavigationMenuLink>
           <NavigationMenuLink render={<Link href={localizedHref(locale, "/#how-we-work")} />} className={itemClass}>
             {copy.method}

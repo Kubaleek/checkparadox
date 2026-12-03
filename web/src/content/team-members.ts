@@ -42,7 +42,7 @@ export const DEFAULT_TEAM_MEMBERS: Record<Locale, readonly TeamMember[]> = {
   en: [
     {
       name: "Kuba Król",
-      role: "IT developer",
+      role: "IT Developer",
       city: "Łódź",
       photoSrc: "/assets/kuba-krol.png",
       socialLinks: [
